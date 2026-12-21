@@ -32,7 +32,7 @@ The 7 districts under 50 households are Sherani (26), Duki (37), Shaheed Sikanda
 | Districts | 43 | 8 | 25 | 25 | 25 |
 
 **What goes wrong and why:**
-> *WRITE IN YOUR OWN WORDS. Cover: the first break is exactly 0; 43 districts (about a third) sit at zero, far more than the 25 a quantile class should hold; class 2 is left with only 8 districts; and why ties at a single value make equal-count classes impossible.*
+> The first quantile break is exactly zero because 43 districts have a zero remittance share. This is much larger than the roughly 25 districts expected in each of five equal-count classes. Since all 43 districts have the same value, they cannot be split across different classes without separating identical observations. As a result, the first class contains 43 districts and the next contains only 8. The ties at zero therefore prevent five balanced quantile groups.
 
 **2.2 Maps** (same palette on both; gray = not surveyed; hatching = fewer than 50 households)
 
@@ -48,7 +48,7 @@ The 7 districts under 50 households are Sherani (26), Duki (37), Shaheed Sikanda
 My classification puts exactly-zero districts in their own class, then uses the cut points 0–5, 5–10, 10–20 and above 20 (right-closed). Fisher–Jenks (5 classes, from `mapclassify`) minimizes within-class variance; its lowest class starts at 0.
 
 **2.3 Defence of my classification (max 80 words):**
-> *WRITE IN YOUR OWN WORDS. Ideas to weigh: a zero is a distinct, meaningful category; Jenks puts zeros and small positive shares in one class (71 districts); round cut points are easy to read and compare; but Jenks follows natural gaps in the data.*
+> I prefer my classification because zero has a clear meaning: no receiving households were observed in that district. Keeping zero separate avoids combining it with small but positive shares, as Fisher–Jenks does in its first class of 71 districts. The rounded cut points (5, 10 and 20) are also easier to explain and compare. Fisher–Jenks has the advantage of following natural gaps in the data, but it hides the important zero-versus-positive distinction.
 
 ---
 
@@ -68,7 +68,7 @@ My classification puts exactly-zero districts in their own class, then uses the 
 ![Province vs district](figures/fig3_province_vs_district.svg)
 
 **3.3 What the province map hides (max 80 words):**
-> *WRITE IN YOUR OWN WORDS. You must name at least one district whose story the province average misrepresents. Candidates from my results: Gujrat (29.1%) and Sialkot (15.8%) against Punjab's 5.6%; Hangu (37.7%), Kurram (36.1%) and Swat (30.0%) against KP's 12.7%.*
+> The province map hides substantial differences between districts within the same province. Punjab’s average is 5.6%, but Gujrat is much higher at 29.1% and Sialkot reaches 15.8%. Similarly, Khyber Pakhtunkhwa averages 12.7%, while Hangu is 37.7%, Kurram 36.1% and Swat 30.0%. A single provincial value therefore conceals local concentrations and makes districts with very different experiences appear similar.
 
 ---
 
@@ -83,23 +83,23 @@ Registration number FA24-BED-**062** gives N = 62 and k = ((62 − 1) mod 126) +
 | Fisher–Jenks class (1 = lowest) | **2** (range 2.7–8.4) |
 
 **Does a zero share mean no household receives money from abroad? (max 80 words):**
-> *WRITE IN YOUR OWN WORDS. Think about: a zero is an estimate from a sample, not a census count; with only a few dozen households a rare event can be missed; what this means for Rajanpur, whose share is not zero.*
+> No. A zero share describes the surveyed sample, not every household in the district. A small sample may miss a relatively rare event, so zero does not prove that no household receives remittances. This caution is especially important in districts with fewer than 50 households. Rajanpur has 160 households and a positive weighted share of 6.6%, so the survey records remittance receipt there, although the estimate still has sampling uncertainty.
 
 ---
 
 ## Question 5: Critique and redesign
 
 **Three weaknesses of my Fisher–Jenks map (Chapter 7 checklist):**
-1. > *WRITE: must concern the classification or the sample sizes.*
-2. > *WRITE.*
-3. > *WRITE.*
+1. The five Fisher–Jenks classes combine zero and small positive shares in the lowest class, hiding the meaningful difference between no observed recipients and some observed recipients.
+2. The map gives each district a colour class but does not show its sample size. Estimates based on very small samples can therefore look as reliable as estimates based on many households.
+3. Five classes simplify the data and hide variation within each class. Districts with noticeably different shares may receive the same colour, while small changes near a class boundary can produce a different colour.
 
 **Redesigned figure:** district shares with 95% intervals, sorted, with districts under 50 households in orange and Rajanpur ringed. Intervals use a Wilson interval on the Kish effective sample size and ignore PSU clustering, so they are somewhat optimistic.
 
 ![Redesign](figures/fig5_redesign_intervals.svg)
 
 **What the redesign shows that the original hides, and what it gives up (max 150 words):**
-> *WRITE IN YOUR OWN WORDS. Useful facts: all 7 districts under 50 households have a zero share, yet their intervals reach up to 8–21%; Rajanpur's interval runs from about 3.6% to 11.6%. Consider what is lost: geography and spatial patterns.*
+> The redesigned dot plot shows the district estimates in rank order and adds 95% intervals, making uncertainty and sample-size concerns easier to see. All seven districts with fewer than 50 households have a zero point estimate, but their intervals extend as high as approximately 8–21%, showing that zero is not precise evidence of no remittance receipt. Rajanpur’s estimate is 6.6%, with an interval of about 3.6–11.6%. The redesign therefore reveals uncertainty that the Fisher–Jenks colours conceal. However, it gives up the map’s geographic context, so neighbouring patterns and regional clusters are harder to identify.
 
 ---
 
